@@ -13,24 +13,25 @@ import women_banner from './Components/Pics/banner_women.png';
 import kid_banner from './Components/Pics/banner_kids.png';
 
 function App() {
+  const routerBaseName = process.env.PUBLIC_URL || '/Ecomm_website';
+
   return (
     <div>
       <NotificationContainer/>
-      <BrowserRouter>
-      <Navbar/>
-<Routes>
-  <Route path='/' element={<Shop/>}/>
-  <Route path='/mens' element={<ShopCategory banner={men_banner} category="men"/>}/>
-  <Route path='/womens' element={<ShopCategory banner={women_banner} category="women"/>}/>
-  <Route path='/kids' element={<ShopCategory banner={kid_banner} category="kid"/>}/>
-  <Route path='/product' element={<Product/>}>
-    <Route path=':productId' element={<Product/>}/>
-  </Route>
-  <Route path='/cart' element={<Cart/>}/>
-  <Route path='/LoginSignup' element={<LoginSignup/>}/>
-
-</Routes>
-<Footer/>
+      <BrowserRouter basename={routerBaseName}>
+        <Navbar/>
+        <Routes>
+          <Route path='/' element={<Shop/>}/>
+          <Route path='/mens' element={<ShopCategory banner={men_banner} category="men"/>}/>
+          <Route path='/womens' element={<ShopCategory banner={women_banner} category="women"/>}/>
+          <Route path='/kids' element={<ShopCategory banner={kid_banner} category="kid"/>}/>
+          <Route path='/product' element={<Product/>}>
+            <Route path=':productId' element={<Product/>}/>
+          </Route>
+          <Route path='/cart' element={<Cart/>}/>
+          <Route path='/LoginSignup' element={<LoginSignup/>}/>
+        </Routes>
+        <Footer/>
       </BrowserRouter>
     </div>
   );
